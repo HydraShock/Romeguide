@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { italyTours } from "@/lib/italy-tours";
 import BookingCalendarLink from "../components/booking-calendar-link";
 import WobbleCardDemo from "../components/wobble-card-demo";
 import LuxuryEditorialToursSection from "../components/luxury-editorial-tours-section";
@@ -262,6 +264,14 @@ export default function Home() {
               </p>
               <div className={styles.ctaRow}>
                 <BookingCalendarLink className={styles.bookingCta} />
+                <div className={styles.exploreLinks}>
+                  <a className={styles.exploreCta} href="#private-tours-in-rome">
+                    Explore Private Tours in Rome
+                  </a>
+                  <a className={styles.exploreCta} href="#private-tours-in-italy">
+                    Explore Private Tours in Italy
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -269,7 +279,7 @@ export default function Home() {
 
         <BookingTriageCalendarConcept />
 
-        <section className={styles.toursShowcase} aria-labelledby="requested-tours-heading">
+        <section id="private-tours-in-rome" className={styles.toursShowcase} aria-labelledby="requested-tours-heading">
           <div className={styles.toursInner}>
             <h2 id="requested-tours-heading" className={styles.toursHeading}>
               Explore Our Most Requested Private Tours in Rome
@@ -285,6 +295,23 @@ export default function Home() {
         </section>
 
         <DayTripsSection />
+
+        <section id="private-tours-in-italy" className={styles.toursShowcase} aria-labelledby="italy-tours-heading">
+          <div className={styles.toursInner}>
+            <h2 id="italy-tours-heading" className={styles.toursHeading}>Private Tours in Italy</h2>
+            <span className={styles.headingRule} aria-hidden />
+            <ul className={styles.italyTourGrid}>
+              {italyTours.map((tour) => (
+                <li key={tour.href}>
+                  <Link className={styles.italyTourLink} href={tour.href}>
+                    <h3>{tour.title}</h3>
+                    <p>{tour.description}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         <section className={styles.whyChooseSection} aria-labelledby="why-choose-heading">
           <div className={styles.whyChooseInner}>
