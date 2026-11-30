@@ -386,6 +386,9 @@ export default function BookingTriageCalendarConcept() {
   const [departureCity, setDepartureCity] = useState("");
   const [departureDateIso, setDepartureDateIso] = useState("");
   const [departureMonthOffset, setDepartureMonthOffset] = useState(0);
+  const [departureCalendarOpen, setDepartureCalendarOpen] = useState(false);
+  const departureDateButtonRef = useRef<HTMLButtonElement>(null);
+  const previousDepartureCalendarVisible = useRef(false);
   const [arrivalCityItaly, setArrivalCityItaly] = useState("");
   const [selectedGroups, setSelectedGroups] = useState<Record<InterestGroupId, boolean>>(emptyGroups);
   const [selectedInterests, setSelectedInterests] = useState<Record<InterestGroupId, string[]>>(
@@ -694,24 +697,28 @@ export default function BookingTriageCalendarConcept() {
     setNotSureYet(false);
   }
 
+  const departureCalendarVisible = activeStep === 2 && departureCity.trim().length > 1 && departureCalendarOpen;
+
   useLayoutEffect(() => {
-    if (previousStep.current === activeStep) {
+    const stepChanged = previousStep.current !== activeStep;
+    if (!stepChanged && previousDepartureCalendarVisible.current === departureCalendarVisible) {
       return;
     }
 
     previousStep.current = activeStep;
+    previousDepartureCalendarVisible.current = departureCalendarVisible;
     const calendar = calendarRef.current;
     if (!calendar) {
       return;
     }
 
-    stepLabelRef.current?.focus({ preventScroll: true });
+    if (stepChanged) stepLabelRef.current?.focus({ preventScroll: true });
 
     const { top, height } = calendar.getBoundingClientRect();
     const viewportHeight = window.visualViewport?.height ?? document.documentElement.clientHeight;
     const topMargin = Math.max(16, (viewportHeight - height) / 2);
     window.scrollTo({ top: window.scrollY + top - topMargin, behavior: "instant" });
-  }, [activeStep]);
+  }, [activeStep, departureCalendarVisible]);
 
   function goToNext() {
     if (!canContinue || activeStep >= 5) {
@@ -740,7 +747,7 @@ export default function BookingTriageCalendarConcept() {
         <div
           id="booking-calendar"
           ref={calendarRef}
-          className={`${styles.calendarShell} ${activeStep === 1 ? styles.calendarShellFirstStep : ""}`}
+          className={`${styles.calendarShell} ${activeStep === 1 ? styles.calendarShellFirstStep : ""} ${activeStep === 2 ? styles.calendarShellRoute : ""}`}
           role="group"
           aria-label="Private tour planner"
           tabIndex={-1}
@@ -851,8 +858,19 @@ export default function BookingTriageCalendarConcept() {
                     />
                   </label>
                   {departureCity.trim().length > 1 ? (
-                    <div className={styles.departureCalendar} role="group" aria-labelledby="booking-departure-title">
-                      <h5 id="booking-departure-title">Departure date</h5>
+                    <button
+                      type="button"
+                      ref={departureDateButtonRef}
+                      className={styles.departureDateButton}
+                      aria-expanded={departureCalendarVisible}
+                      aria-controls={departureCalendarVisible ? "booking-departure-calendar" : undefined}
+                      onClick={() => setDepartureCalendarOpen((open) => !open)}
+                    >
+                      {departureDateIso ? `Departure date: ${dayFormatter.format(parseIsoDate(departureDateIso))}` : "Choose departure date"}
+                    </button>
+                  ) : null}
+                  {departureCalendarVisible ? (
+                    <div id="booking-departure-calendar" className={styles.departureCalendar} role="group" aria-label="Departure date">
                       <div className={styles.calendarMonthNav}>
                         <button
                           type="button"
@@ -884,6 +902,8 @@ export default function BookingTriageCalendarConcept() {
                             setDepartureMonthOffset((offset) => offset + (cell.date < departureMonth ? -1 : 1));
                           }
                           setDepartureDateIso(cell.iso);
+                          setDepartureCalendarOpen(false);
+                          departureDateButtonRef.current?.focus({ preventScroll: true });
                         }}
                       />
                     </div>

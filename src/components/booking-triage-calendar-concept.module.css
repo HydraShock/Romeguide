@@ -318,6 +318,22 @@
   padding: 0.2rem;
 }
 
+.calendarShellRoute {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 2rem);
+  padding-block: 1rem;
+}
+
+.calendarShellRoute > :not(.stepContent) {
+  flex-shrink: 0;
+}
+
+.calendarShellRoute .stepContent {
+  min-height: 0;
+  overflow-y: auto;
+}
+
 .calendarTopBar {
   margin-top: 1rem;
   display: grid;
@@ -1119,22 +1135,33 @@
   min-width: 0;
 }
 
+.departureDateButton {
+  min-height: 2.4rem;
+  max-width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #aa815a;
+  border-radius: 0.55rem;
+  background: #513523;
+  color: #f5dfbe;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.departureDateButton:hover,
+.departureDateButton[aria-expanded="true"] {
+  background: #65442b;
+}
+
 .departureCalendar {
   width: min(100%, 18rem);
-  margin-top: 0.65rem;
-  padding: 0.65rem;
+  margin-top: 0.4rem;
+  padding: 0.5rem;
   border-radius: 0.72rem;
   border: 1px solid rgba(198, 153, 108, 0.44);
   background: rgba(44, 24, 15, 0.68);
-}
-
-.departureCalendar h5 {
-  margin: 0 0 0.5rem;
-  color: #d3b58f;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .departureCalendar .calendarMonthLabel {
@@ -1152,7 +1179,11 @@
 }
 
 .departureCalendar .weekdayGrid {
-  margin-top: 0.55rem;
+  margin-top: 0.3rem;
+}
+
+.departureCalendar .dayGrid {
+  margin-top: 0.25rem;
 }
 
 .departureCalendar .weekdayGrid span {
@@ -1161,7 +1192,7 @@
 }
 
 .departureCalendar .dayCell {
-  min-height: 1.9rem;
+  min-height: 1.6rem;
   border-radius: 0.36rem;
   font-size: 0.76rem;
 }
@@ -1264,6 +1295,12 @@
   gap: 0.62rem;
 }
 
+.calendarShellRoute .calendarFooter {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  gap: 0.45rem;
+}
+
 .selectedDatePill {
   margin: 0;
   width: fit-content;
@@ -1350,6 +1387,7 @@
 .calendarCta:focus-visible,
 .flowFinalCta:focus-visible,
 .dayCell:focus-visible,
+.departureDateButton:focus-visible,
 .monthNavButton:focus-visible,
 .interestOptionChip:focus-visible,
 .notSureChip:focus-visible,
@@ -1390,6 +1428,10 @@
     border-radius: 0.95rem;
   }
 
+  .calendarShellRoute {
+    padding-block: 1rem;
+  }
+
   .bookingHeaderTitle {
     font-size: clamp(1.38rem, 7.3vw, 1.76rem);
   }
@@ -1419,7 +1461,8 @@
     flex-direction: column;
   }
 
-  .calendarShellFirstStep .actionRow {
+  .calendarShellFirstStep .actionRow,
+  .calendarShellRoute .actionRow {
     flex-direction: row;
   }
 
@@ -1440,7 +1483,8 @@
 }
 
 @media (max-height: 740px) {
-  .calendarShellFirstStep {
+  .calendarShellFirstStep,
+  .calendarShellRoute {
     padding-block: 0.75rem;
   }
 
