@@ -397,11 +397,6 @@ export default function LuxuryCenterLogoNavbar() {
   const pathname = usePathname() ?? "/";
   const isHome = pathname === "/";
   const isFoodTours = isActivePath(pathname, FOOD_TOURS_PATH);
-  const isDarkHeroPage =
-    isFoodTours || pathname.startsWith("/tours") ||
-    pathname.startsWith("/tours-in-italy") ||
-    pathname.startsWith("/who-we-are") ||
-    pathname.startsWith("/booking-contact");
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [activePanel, setActivePanel] = useState<OpenPanel | null>(null);
@@ -515,15 +510,7 @@ export default function LuxuryCenterLogoNavbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`${styles.navLink} ${
-                  isDarkHeroPage ? styles.navLinkLeftOnDark : styles.navLinkLeft
-                } ${
-                  isActivePath(pathname, item.href)
-                    ? isDarkHeroPage
-                      ? styles.navLinkActiveLeftOnDark
-                      : styles.navLinkActiveLeft
-                    : ""
-                }`}
+                className={`${styles.menuButton} ${isActivePath(pathname, item.href) ? styles.menuButtonCurrent : ""}`}
                 aria-expanded={item.panelKey ? activePanel === item.panelKey : undefined}
                 aria-haspopup={item.panelKey ? "menu" : undefined}
                 onMouseEnter={() => openPanel(item.panelKey)}
@@ -564,7 +551,7 @@ export default function LuxuryCenterLogoNavbar() {
               <div className={styles.foodMenu}>
                 <button
                   type="button"
-                  className={`${styles.foodMenuButton} ${isFoodTours ? styles.foodMenuCurrent : ""}`}
+                  className={`${styles.menuButton} ${isFoodTours ? styles.menuButtonCurrent : ""}`}
                   aria-expanded={foodMenuOpen}
                   aria-controls={foodMenuOpen ? "desktop-food-tours" : undefined}
                   onClick={toggleFoodMenu}
@@ -577,9 +564,7 @@ export default function LuxuryCenterLogoNavbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`${styles.navLink} ${styles.navLinkRight} ${
-                    isActivePath(pathname, item.href) ? styles.navLinkActiveRight : ""
-                  }`}
+                  className={`${styles.menuButton} ${isActivePath(pathname, item.href) ? styles.menuButtonCurrent : ""}`}
                   onClick={closeMenus}
                 >
                   {item.label}

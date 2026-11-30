@@ -20,7 +20,7 @@
 .bar {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   height: var(--header-height);
   padding: 0.3rem 1.95rem 0.24rem;
@@ -65,16 +65,12 @@
 .navRightLinks {
   display: flex;
   align-items: center;
-  gap: 3.54rem;
-}
-
-.navRightLinks {
-  gap: clamp(1rem, 2.1vw, 2rem);
+  gap: clamp(0.4rem, 0.85vw, 0.75rem);
 }
 
 .navGroupLeft {
   justify-content: flex-end;
-  padding-right: 2.32rem;
+  padding-right: clamp(0.6rem, 1.8vw, 1.45rem);
 }
 
 .navGroupRight {
@@ -83,7 +79,7 @@
   align-items: center;
   justify-content: flex-start;
   gap: 2rem;
-  padding-left: 2.32rem;
+  padding-left: clamp(0.6rem, 1.8vw, 1.45rem);
   min-width: 0;
 }
 
@@ -91,12 +87,13 @@
   position: relative;
 }
 
-.foodMenuButton {
+.menuButton {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.42rem;
   min-height: 2.5rem;
-  padding: 0 0.85rem;
+  padding: 0 clamp(0.48rem, 1vw, 0.85rem);
   border: 1px solid #cfa76d;
   border-radius: 999px;
   background: #432717;
@@ -108,11 +105,19 @@
   white-space: nowrap;
 }
 
-.foodMenuButton:hover,
-.foodMenuButton[aria-expanded="true"],
-.foodMenuCurrent {
+.menuButton:hover,
+.menuButton:focus-visible,
+.menuButton[aria-expanded="true"],
+.menuButtonCurrent {
   background: #614020;
   border-color: #f2d8ad;
+}
+
+.navGroupLeft .menuButton {
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  white-space: normal;
 }
 
 .foodTourLinks {
@@ -153,76 +158,6 @@
 .foodTourLinks a:hover,
 .foodTourLinks a:focus-visible {
   background: #64452c;
-}
-
-.navLink {
-  position: relative;
-  font-family: var(--font-manrope), Arial, sans-serif;
-  font-size: 0.84rem;
-  font-weight: 540;
-  letter-spacing: 0.138em;
-  text-transform: uppercase;
-  transition:
-    color 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.navLinkLeft {
-  color: rgba(96, 76, 64, 0.94);
-  text-shadow: 0 1px 0 rgba(255, 247, 234, 0.24);
-}
-
-.navLinkLeftOnDark {
-  color: rgba(241, 225, 202, 0.93);
-  text-shadow: 0 1px 1px rgba(22, 10, 5, 0.38);
-}
-
-.navLinkRight {
-  white-space: nowrap;
-  color: rgba(248, 237, 220, 0.97);
-  text-shadow: 0 1px 1px rgba(20, 10, 5, 0.4);
-}
-
-.navLink::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.4rem;
-  height: 1px;
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
-  background: linear-gradient(
-    90deg,
-    rgba(184, 145, 82, 0) 0%,
-    rgba(184, 145, 82, 0.72) 50%,
-    rgba(184, 145, 82, 0) 100%
-  );
-}
-
-.navLinkActiveLeft,
-.navLinkLeft:hover {
-  color: rgba(126, 97, 69, 1);
-  transform: translateY(-1px);
-}
-
-.navLinkActiveLeftOnDark,
-.navLinkLeftOnDark:hover {
-  color: rgba(252, 241, 224, 0.99);
-  transform: translateY(-1px);
-}
-
-.navLinkActiveRight,
-.navLinkRight:hover {
-  color: rgba(255, 247, 233, 1);
-  transform: translateY(-1px);
-}
-
-.navLink:hover::after,
-.navLinkActiveLeft::after,
-.navLinkActiveRight::after {
-  transform: scaleX(1);
 }
 
 .megaShell {
@@ -603,15 +538,6 @@
 @media (max-width: 1160px) {
   .headerRoot {
     width: min(calc(100% - 1.7rem), 1080px);
-  }
-
-  .navGroupLeft {
-    gap: 2.6rem;
-  }
-
-  .navLink {
-    font-size: 0.76rem;
-    letter-spacing: 0.126em;
   }
 
   .megaPanel {
