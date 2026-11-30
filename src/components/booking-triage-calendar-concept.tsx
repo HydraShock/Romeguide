@@ -80,7 +80,7 @@ const interestGroups: readonly InterestGroup[] = [
   },
   {
     id: "italy",
-    title: "Tours in Italy",
+    title: "Private Tours in Italy",
     subtitle: "Private routes across Italy",
     options: [
       { id: "florence-tuscany", label: "Florence / Tuscany" },
