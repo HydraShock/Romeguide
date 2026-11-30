@@ -76,8 +76,8 @@ export default async function FoodTourPage({ params }: PageProps) {
           <dl className={styles.facts}>
             <div><dt>Duration</dt><dd>{tour.duration}</dd></div>
             <div><dt>Typical start</dt><dd>{tour.schedule}</dd></div>
-            <div><dt>Guide</dt><dd>Private guide in English</dd></div>
-            <div><dt>Included</dt><dd>Food and drink tastings</dd></div>
+            <div><dt>Guide</dt><dd>{tour.guide ?? "Local food guide in English"}</dd></div>
+            <div><dt>Included</dt><dd>All tastings and drinks on the tour</dd></div>
           </dl>
           <section className={styles.experience} aria-labelledby="experience-title">
             <div>
@@ -92,18 +92,15 @@ export default async function FoodTourPage({ params }: PageProps) {
               <Image src={tour.detail.src} alt={tour.detail.alt} fill sizes="(max-width: 760px) 95vw, 40vw" />
             </div>
           </section>
-          <section className={styles.planning} aria-labelledby="plan-food-tour">
-            <h2 id="plan-food-tour">Plan Your {tour.city} Tasting</h2>
-            {tour.planningNote ? <p>{tour.planningNote}</p> : <p>Share any dietary requirements when you request your dates so the team can discuss suitable tastings with you.</p>}
-            <p>Choose this experience on the Sweet &amp; Salty booking form. Their team will confirm availability and the meeting details with you.</p>
-            <div className={styles.actions}>
-              <a className={styles.primary} href={FOOD_BOOKING_URL}>Request this tour <span aria-hidden>→</span></a>
-              <a className={styles.sourceLink} href={provider}>Tour by Sweet &amp; Salty Tours</a>
-            </div>
-          </section>
+          {tour.planningNote && (
+            <aside className={styles.planning} aria-label="Before booking">
+              <p>{tour.planningNote}</p>
+            </aside>
+          )}
           <nav className={styles.related} aria-label="Related food tours">
             {related.map((item) => <Link key={item.slug} href={foodTourPath(item.slug)}>{item.title} <span aria-hidden>→</span></Link>)}
             <Link href={FOOD_TOURS_PATH}>All Food Tours in Italy <span aria-hidden>→</span></Link>
+            <a href={provider}>Tour by Sweet &amp; Salty Tours</a>
           </nav>
         </div>
       </main>

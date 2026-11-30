@@ -56,8 +56,7 @@
   font-weight: 700;
 }
 
-.breadcrumb a:hover,
-.sourceLink:hover {
+.breadcrumb a:hover {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
@@ -177,7 +176,6 @@
 }
 
 .duration,
-.cardAction,
 .facts dt {
   color: #784d2d;
   font-size: 0.77rem;
@@ -202,9 +200,9 @@
   line-height: 1.63;
 }
 
-.cardAction {
-  margin-top: auto;
-  padding-top: 0.55rem;
+.cardCopy h3 span {
+  color: #784d2d;
+  font-size: 0.8em;
 }
 
 .facts {
@@ -236,8 +234,7 @@
   border-top: 1px solid #d3ad7d;
 }
 
-.highlight p,
-.planning p {
+.highlight p {
   margin-top: 0.45rem;
 }
 
@@ -255,13 +252,6 @@
   border-radius: 1.15rem;
   border: 1px solid #d3ad7d;
   background: #fff7ec;
-}
-
-.sourceLink {
-  color: #734926;
-  padding: 0.45rem;
-  font-size: 0.84rem;
-  font-weight: 750;
 }
 
 .related {

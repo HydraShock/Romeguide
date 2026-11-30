@@ -14,6 +14,7 @@ export type FoodTour = {
   description: string;
   duration: string;
   schedule: string;
+  guide?: string;
   sourcePath: string;
   hero: TourPhoto;
   detail: TourPhoto;
@@ -28,22 +29,24 @@ function photo(file: string, alt: string): TourPhoto {
   return { src: `/images/food-tours/${file}.webp`, alt };
 }
 
+export const foodToursCover = photo("italy-aperitivo", "Italian aperitivo with wine, cured meats and bread");
+
 // Photos and tour details come from the linked Sweet & Salty tour pages.
 export const foodTours: FoodTour[] = [
   {
     slug: "rome-food-tour",
     city: "Rome",
     title: "Rome Food Tour",
-    description: "Taste Roman street food, classic pasta and artisan gelato on a private walk through the historic center.",
+    description: "Explore Rome’s historic center on a private food tour shaped around your group, from the market at Campo de’ Fiori to the lanes of Trastevere.",
     duration: "2.5–3.5 hours",
     schedule: "Morning or midday",
     sourcePath: "/rome-food-tour/",
     hero: photo("rome-pasta", "Plated Roman pasta tastings"),
     detail: photo("rome-market", "Produce stalls at a Rome market"),
     highlights: [
-      { title: "Campo de’ Fiori and Trastevere", description: "Walk between tasting stops in the historic center and hear how neighborhood markets and family businesses shape Roman cooking." },
-      { title: "Roman pasta and street food", description: "Get to know dishes such as cacio e pepe, carbonara and amatriciana. Stops can include a bakery, a butcher’s shop and a trattoria." },
-      { title: "A final scoop of gelato", description: "End on the sweeter side at an artisan gelateria, after sampling savory specialties and Italian wine along the way." },
+      { title: "From the market to the bakery", description: "See what’s in season at the market, then try Roman pizza and street food. The route can include a traditional bakery and a family-run butcher’s shop." },
+      { title: "Roman pasta at a trattoria", description: "Learn what sets cacio e pepe, carbonara and amatriciana apart, and taste Roman cooking alongside Italian wine." },
+      { title: "Artisan gelato", description: "Finish at a gelateria after the savory tastings." },
     ],
     planningNote: "Gluten-free and lactose-free options are listed for this tour. Mention any allergies or dietary needs when you send the request so the team can confirm what it can accommodate.",
   },
@@ -51,15 +54,15 @@ export const foodTours: FoodTour[] = [
     slug: "rome-dessert-tour",
     city: "Rome",
     title: "Rome Sweet Tour",
-    description: "Follow Rome’s sweet traditions through the historic center, with tiramisù, handmade pastries, chocolate and artisan gelato.",
+    description: "Discover Rome’s dessert traditions on a guided walk through the historic center, with stops at pastry shops, chocolate counters and gelaterias.",
     duration: "2 hours",
     schedule: "Morning or afternoon",
     sourcePath: "/sweet-tour/",
     hero: photo("rome-gelato", "Trays of gelato in a Rome gelateria"),
     detail: photo("rome-chocolate", "Assorted chocolates in a confectioner’s display"),
     highlights: [
-      { title: "Pastry and chocolate stops", description: "Visit sweet shops in the historic center and find out how simple ingredients become the pastries and chocolates locals come back for." },
-      { title: "Tiramisù and Roman dessert traditions", description: "Taste familiar Italian desserts with a guide who can explain what to look for and how each stop fits into everyday life in Rome." },
+      { title: "Handmade pastries and chocolate", description: "Sample small-batch sweets and learn how local shops turn simple ingredients into neighborhood favorites." },
+      { title: "Tiramisù", description: "Taste the classic dessert and hear where sweets fit into everyday life in Rome." },
       { title: "Artisan gelato", description: "Compare flavors and learn how different ingredients and preparation methods change the texture of a scoop." },
     ],
   },
@@ -67,12 +70,13 @@ export const foodTours: FoodTour[] = [
     slug: "rome-wine-tasting-tour",
     city: "Rome",
     title: "Rome Wine Tour",
-    description: "Join a private sommelier-led tasting at Roman wine bars and explore Italian wines through aperitivo pairings.",
+    description: "Explore Italian wines on a private afternoon tasting through Rome’s enoteche, with an aperitivo along the way.",
     duration: "About 2.5 hours",
     schedule: "Afternoon",
+    guide: "Sommelier in English",
     sourcePath: "/wine-tour/",
     hero: photo("rome-wine-tasting", "Italian wine being tasted alongside food pairings"),
-    detail: photo("rome-wine-bar", "Wine glasses in a Rome wine bar"),
+    detail: photo("rome-wine-bar", "A wine shop entrance lined with bottles"),
     highlights: [
       { title: "Wine bars with a sommelier", description: "Visit Roman enoteche and talk through the regions, producers and styles behind what you taste." },
       { title: "Three to seven wines by arrangement", description: "Build a tasting around styles you want to explore, from sparkling wine to reds and dessert wines. Ask in advance about specific regions or vintages." },
@@ -84,7 +88,7 @@ export const foodTours: FoodTour[] = [
     slug: "florence-food-tour",
     city: "Florence",
     title: "Florence Food Tour",
-    description: "Walk through central Florence with a local food guide and taste Tuscan cheeses, cured meats, Florentine dishes and wine.",
+    description: "Discover Florentine cooking on a private walk through medieval lanes and Renaissance squares, with a local guide who knows the city’s markets and cellars.",
     duration: "2.5–3.5 hours",
     schedule: "Morning or midday",
     sourcePath: "/florence-food-tour/",
@@ -92,7 +96,7 @@ export const foodTours: FoodTour[] = [
     detail: photo("florence-tasting", "A Tuscan food tasting served in a terracotta bowl"),
     highlights: [
       { title: "A covered market in Florence", description: "Meet vendors and see the ingredients they use while your guide explains how the market fits into the city’s food culture." },
-      { title: "Tuscan flavors between Renaissance streets", description: "Pause for cheeses, salami and Florentine specialties between the old lanes, piazzas and palaces of the city center." },
+      { title: "Tuscan cheeses and cured meats", description: "Taste local cheeses, salami and dishes from the Florentine kitchen between stops in the center." },
       { title: "Wine in a historic cellar", description: "Taste Tuscan wine in a cellar setting and learn how local wine and food work together." },
     ],
   },
@@ -100,32 +104,31 @@ export const foodTours: FoodTour[] = [
     slug: "venice-bacaro-street-food-tour",
     city: "Venice",
     title: "Venice Bacarò Street Food Tour",
-    description: "Visit traditional Venice wine bars for cicchetti and regional drinks on a guided walk through San Polo and Dorsoduro.",
+    description: "Explore San Polo and Dorsoduro on a private Venice street food tour built around bacari, the neighborhood bars where locals stop for small plates and a drink.",
     duration: "2.5–3.5 hours",
     schedule: "Morning or midday",
     sourcePath: "/venice-food-tour/",
     hero: photo("venice-cicchetti", "Venetian cicchetti on slices of bread"),
-    detail: photo("venice-bacaro", "Cicchetti prepared at a Venetian bacarò counter"),
+    detail: photo("venice-spritz", "Two glasses of spritz beside a canal in Venice"),
     highlights: [
       { title: "How to order at a bacarò", description: "Learn the rhythm of these neighborhood wine bars, from choosing small bites at the counter to ordering an ombra, a small glass of wine." },
       { title: "Venetian small plates", description: "Depending on the kitchen that day, tastings may include polenta with seafood, cuttlefish or preparations made with preserved cod." },
-      { title: "San Polo and Dorsoduro", description: "Walk along canals and narrow lanes between stops. Choose this route when you want the wine bars and tastings as the focus of the tour." },
+      { title: "Venetian aperitivo", description: "Try regional drinks such as wine, spritz or grappa as you move from one bar to the next." },
     ],
   },
   {
     slug: "venice-bacaro-market-food-tour",
     city: "Venice",
     title: "Venice Bacarò Market & Food Tour",
-    description: "Visit a fresh market in central Venice before tasting cicchetti and regional drinks at traditional bacari.",
+    description: "Start at the fresh market in central Venice on a private morning tour that pairs a market visit with cicchetti and drinks at traditional bacari.",
     duration: "3–3.5 hours",
     schedule: "10 am, Tuesday to Saturday",
     sourcePath: "/venice-food-tour/",
     hero: photo("venice-rialto", "Historic waterfront market buildings along a Venetian canal"),
     detail: photo("venice-bacaro", "Venetian cicchetti lined up at the counter"),
     highlights: [
-      { title: "A morning at the fresh market", description: "Start among stalls selling seasonal produce, fish and other ingredients. Your guide explains what the vendors have on display and how it is used in local kitchens." },
-      { title: "From market stalls to the bacarò counter", description: "See how the ingredients you’ve been talking about show up in cicchetti, from seafood toppings to soft polenta." },
-      { title: "Regional drinks along the route", description: "Pause for Venetian wine-bar tastings as you walk between markets, canals and back streets. This version starts in the morning to catch the market." },
+      { title: "Seasonal ingredients at the market", description: "Look through stalls of fish, produce and meat with a guide who can explain how Venetians use what’s on display." },
+      { title: "From the market to the tasting counter", description: "See those ingredients put to use in dishes such as soft polenta with marinated seafood, cuttlefish or stockfish, paired with regional wines." },
     ],
     planningNote: "Select the Bacarò Market & Street Food option on the booking form if you want the market visit included.",
   },
@@ -133,15 +136,15 @@ export const foodTours: FoodTour[] = [
     slug: "venice-dessert-tour",
     city: "Venice",
     title: "Venice Sweet Tour",
-    description: "Explore Venetian pastry shops, taste local cookies and traditional cakes, and finish with homemade gelato.",
+    description: "Spend a morning exploring Venetian bakeries and dessert shops with a local guide, from well-known pastry counters to places where residents shop.",
     duration: "2 hours",
     schedule: "10 am, daily",
     sourcePath: "/venice-sweet-tour/",
     hero: photo("venice-pastries", "Traditional pastries dusted with sugar in a Venetian shop"),
     detail: photo("venice-gelato", "Gelato on display in a Venice gelateria"),
     highlights: [
-      { title: "Venetian pastry shops", description: "Sample traditional sweets at local bakeries and learn which treats are associated with Venice and its history." },
-      { title: "Coffee, chocolate and cookies", description: "Try the pairings that make a pastry stop feel Venetian, from cookies with Italian coffee to a cup of hot chocolate." },
+      { title: "Traditional cakes and cookies", description: "Find out which desserts are tied to Venice’s history, including a cake associated with the Doge." },
+      { title: "Coffee or hot chocolate", description: "Pair Venetian cookies with an Italian coffee or a cup of hot chocolate along the route." },
       { title: "Homemade gelato", description: "Finish at a gelateria after a morning of sweet stops through the city." },
     ],
   },

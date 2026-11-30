@@ -1,16 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import LuxuryFooterSection from "@/components/luxury-footer-section";
-import { FOOD_TOURS_PATH, foodTourCities, foodTourPath, foodTours } from "@/lib/food-tours";
+import { FOOD_TOURS_PATH, foodTourCities, foodTourPath, foodTours, foodToursCover } from "@/lib/food-tours";
 import { getSiteUrl } from "@/lib/site-url";
 import { foodTourMetadata } from "./metadata";
 import styles from "./food-tours.module.css";
 
 const title = "Private Food Tours in Italy";
-const description = "Discover private food, wine and dessert tours in Rome, Florence and Venice with Sweet & Salty Tours, the sister company of Rome Guide Services.";
-const featuredPhoto = foodTours[0].hero;
+const description = "Explore Italy with Sweet & Salty Tours, the sister company of Rome Guide Services. Choose a Roman market walk, Tuscan tastings or a Venetian bacarò tour.";
 
-export const metadata = foodTourMetadata(`${title} | Rome, Florence & Venice`, description, FOOD_TOURS_PATH, featuredPhoto);
+export const metadata = foodTourMetadata(`${title} | Rome, Florence & Venice`, description, FOOD_TOURS_PATH, foodToursCover);
 
 export default function FoodToursPage() {
   const site = getSiteUrl();
@@ -38,7 +37,7 @@ export default function FoodToursPage() {
               </nav>
             </div>
             <div className={styles.heroImage}>
-              <Image src={featuredPhoto.src} alt={featuredPhoto.alt} fill priority sizes="(max-width: 760px) 95vw, 52vw" />
+              <Image src={foodToursCover.src} alt={foodToursCover.alt} fill priority sizes="(max-width: 760px) 95vw, 52vw" />
             </div>
           </div>
         </section>
@@ -55,9 +54,8 @@ export default function FoodToursPage() {
                       </div>
                       <div className={styles.cardCopy}>
                         <span className={styles.duration}>{tour.duration}</span>
-                        <h3>{tour.title}</h3>
+                        <h3>{tour.title} <span aria-hidden>→</span></h3>
                         <p>{tour.description}</p>
-                        <span className={styles.cardAction}>Tour details <span aria-hidden>→</span></span>
                       </div>
                     </Link>
                   </article>
