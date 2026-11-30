@@ -135,12 +135,16 @@
   color: #f8e8d0;
 }
 
-.foodMenu .foodTourLinks {
+.foodMenuDropdown {
   position: absolute;
-  top: calc(100% + 0.35rem);
-  right: 0;
+  top: 100%;
+  left: 0;
   z-index: 3;
   width: min(19rem, calc(100vw - 2rem));
+  padding-top: 0.35rem;
+}
+
+.foodMenuDropdown .foodTourLinks {
   max-height: calc(100dvh - 6rem);
   overflow-y: auto;
   box-shadow: 0 16px 35px #1d0d08a8;

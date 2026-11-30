@@ -551,7 +551,6 @@ export default function LuxuryCenterLogoNavbar() {
             <nav
               className={styles.navRightLinks}
               aria-label="Primary navigation right"
-              onMouseEnter={() => openPanel()}
             >
               <div className={styles.foodMenu}>
                 <button
@@ -563,13 +562,18 @@ export default function LuxuryCenterLogoNavbar() {
                 >
                   Food Tours <span aria-hidden>⌄</span>
                 </button>
-                {foodMenuOpen && <FoodTourMenuLinks id="desktop-food-tours" onNavigate={closeMenus} />}
+                {foodMenuOpen && (
+                  <div className={styles.foodMenuDropdown}>
+                    <FoodTourMenuLinks id="desktop-food-tours" onNavigate={closeMenus} />
+                  </div>
+                )}
               </div>
               {rightLinks.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={`${styles.menuButton} ${isActivePath(pathname, item.href) ? styles.menuButtonCurrent : ""}`}
+                  onMouseEnter={() => openPanel()}
                   onClick={closeMenus}
                 >
                   {item.label}
