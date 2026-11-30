@@ -261,17 +261,6 @@ export default function Home() {
                 pace. Discover the beauty of Italy alongside our expert local guides.
               </p>
               <div className={styles.ctaRow}>
-                <nav className={styles.tourLinks} aria-label="Tour categories">
-                  <Link href="/tours" className={styles.tourCta}>
-                    Exclusive Rome Tours
-                  </Link>
-                  <Link href="/tours/day-trips-from-rome" className={styles.tourCta}>
-                    Day Trips
-                  </Link>
-                  <Link href="/tours-in-italy" className={styles.tourCta}>
-                    Tours in Italy
-                  </Link>
-                </nav>
                 <Link href="/#booking-calendar" className={styles.bookingCta}>
                   Plan Your Trip in Italy
                 </Link>

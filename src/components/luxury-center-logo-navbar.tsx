@@ -408,7 +408,7 @@ export default function LuxuryCenterLogoNavbar() {
   const wrapperRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<number | null>(null);
   const foodMenuOpen = activePanel === "foodTours";
-  const panelData = !isHome && activePanel && activePanel !== "foodTours" ? megaPanels[activePanel] : null;
+  const panelData = activePanel && activePanel !== "foodTours" ? megaPanels[activePanel] : null;
   const panelItems = panelData ? panelPreviewItems[panelData.key] : [];
 
   const clearCloseTimer = () => {
@@ -510,32 +510,30 @@ export default function LuxuryCenterLogoNavbar() {
         onMouseLeave={schedulePanelClose}
       >
         <div className={styles.bar}>
-          {!isHome && (
-            <nav className={styles.navGroupLeft} aria-label="Primary navigation left">
-              {leftLinks.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`${styles.navLink} ${
-                    isDarkHeroPage ? styles.navLinkLeftOnDark : styles.navLinkLeft
-                  } ${
-                    isActivePath(pathname, item.href)
-                      ? isDarkHeroPage
-                        ? styles.navLinkActiveLeftOnDark
-                        : styles.navLinkActiveLeft
-                      : ""
-                  }`}
-                  aria-expanded={item.panelKey ? activePanel === item.panelKey : undefined}
-                  aria-haspopup={item.panelKey ? "menu" : undefined}
-                  onMouseEnter={() => openPanel(item.panelKey)}
-                  onFocus={() => openPanel(item.panelKey)}
-                  onClick={closeMenus}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-          )}
+          <nav className={styles.navGroupLeft} aria-label="Primary navigation left">
+            {leftLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`${styles.navLink} ${
+                  isDarkHeroPage ? styles.navLinkLeftOnDark : styles.navLinkLeft
+                } ${
+                  isActivePath(pathname, item.href)
+                    ? isDarkHeroPage
+                      ? styles.navLinkActiveLeftOnDark
+                      : styles.navLinkActiveLeft
+                    : ""
+                }`}
+                aria-expanded={item.panelKey ? activePanel === item.panelKey : undefined}
+                aria-haspopup={item.panelKey ? "menu" : undefined}
+                onMouseEnter={() => openPanel(item.panelKey)}
+                onFocus={() => openPanel(item.panelKey)}
+                onClick={closeMenus}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
 
           <Link
             href="/"
@@ -693,7 +691,7 @@ export default function LuxuryCenterLogoNavbar() {
               Food Tours <span aria-hidden>&nbsp;⌄</span>
             </button>
             {isMobileOpen && foodMenuOpen && <FoodTourMenuLinks id="mobile-food-tours" onNavigate={closeMenus} />}
-            {(isHome ? rightLinks : [...leftLinks, ...rightLinks]).map((item) => (
+            {[...leftLinks, ...rightLinks].map((item) => (
               <Link
                 key={`mobile-${item.href}`}
                 href={item.href}
