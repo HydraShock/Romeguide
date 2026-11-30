@@ -96,7 +96,7 @@
   padding: 0 clamp(0.48rem, 1vw, 0.85rem);
   border: 1px solid #cfa76d;
   border-radius: 999px;
-  background: #432717;
+  background: transparent;
   color: #f7e6cb;
   font-size: 0.72rem;
   font-weight: 750;
@@ -109,7 +109,6 @@
 .menuButton:focus-visible,
 .menuButton[aria-expanded="true"],
 .menuButtonCurrent {
-  background: #614020;
   border-color: #f2d8ad;
 }
 
