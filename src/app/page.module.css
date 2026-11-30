@@ -45,7 +45,7 @@
 .copyBlock {
   position: absolute;
   left: 5.75%;
-  top: 12.45%;
+  top: max(12.45%, calc(var(--site-hero-top) - 1.1rem));
   width: min(41%, 31.5rem);
 }
 
@@ -961,7 +961,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 5.8rem 1.2rem 1.5rem;
+    padding: var(--site-hero-top) 1.2rem 1.5rem;
   }
 
   .copyBlock {
@@ -1004,7 +1004,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 5.2rem 1.05rem 1.3rem;
+    padding: var(--site-hero-top) 1.05rem 1.3rem;
   }
 
   .copyBlock {
@@ -1151,7 +1151,7 @@
   }
 
   .contentLayer {
-    padding: 4.95rem 0.92rem 1.2rem;
+    padding: var(--site-hero-top) 0.92rem 1.2rem;
   }
 
   .ctaRow {

@@ -1,6 +1,6 @@
 .page {
   min-height: 100svh;
-  padding: clamp(7.2rem, 10vw, 9.4rem) 1rem clamp(3rem, 5vw, 4.4rem);
+  padding: max(var(--site-hero-top), clamp(7.2rem, 10vw, 9.4rem)) 1rem clamp(3rem, 5vw, 4.4rem);
   background:
     linear-gradient(180deg, rgba(251, 245, 238, 0.98) 0%, rgba(248, 240, 230, 0.98) 100%),
     url('/porco2.png');

@@ -83,7 +83,7 @@ export default function TourHero({ hero }: TourHeroProps) {
       ) : null}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_49%,rgba(17,7,5,0.42)_100%)]" />
 
-      <div className="relative mx-auto w-[min(100%,1536px)] px-4 pb-5 pt-8 sm:pb-7 sm:pt-10 md:px-7 md:pb-8 md:pt-[104px] lg:pb-6 lg:pt-[124px]">
+      <div className="relative mx-auto w-[min(100%,1536px)] px-4 pb-5 pt-(--site-hero-top) sm:pb-7 md:px-7 md:pb-8 lg:pb-6">
         <div className={panelClass}>
           <div className="pointer-events-none absolute inset-x-0 top-0 h-[28%] bg-[radial-gradient(circle_at_50%_0%,rgba(255,237,211,0.68)_0%,rgba(255,237,211,0)_72%)]" />
           <span className="pointer-events-none absolute left-0 right-0 top-0 h-px bg-[linear-gradient(90deg,rgba(232,179,109,0)_0%,rgba(232,179,109,0.76)_46%,rgba(232,179,109,0)_100%)]" />

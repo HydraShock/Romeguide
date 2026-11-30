@@ -116,7 +116,7 @@ export default function ToursInItalyHubPage() {
 
       <main className="bg-[#f7efe6] text-[#2f241d]">
         <section
-          className="relative overflow-hidden px-4 pb-12 pt-28 text-[#f4e8d8] md:px-8 md:pb-16 md:pt-32"
+          className="relative overflow-hidden px-4 pb-12 pt-(--site-hero-top) text-[#f4e8d8] md:px-8 md:pb-16"
           style={BRONZE_SIGNATURE_BASE_STYLE}
         >
           <div className="pointer-events-none absolute inset-0" style={BRONZE_SIGNATURE_TONE_STYLE} />

@@ -82,7 +82,7 @@
   width: min(100%, 1300px);
   margin: 0 auto;
   min-height: clamp(620px, 84svh, 860px);
-  padding: clamp(6.2rem, 10svh, 8.8rem) 1.1rem clamp(2.4rem, 4.6vw, 3.4rem);
+  padding: var(--site-hero-top) 1.1rem clamp(2.4rem, 4.6vw, 3.4rem);
   display: flex;
   align-items: end;
 }
@@ -873,7 +873,7 @@
   }
 
   .contactHeroInner {
-    padding: clamp(5.8rem, 10svh, 7.4rem) 0.9rem clamp(1.8rem, 6vw, 2.5rem);
+    padding: var(--site-hero-top) 0.9rem clamp(1.8rem, 6vw, 2.5rem);
   }
 
   .contactHeroPanel {

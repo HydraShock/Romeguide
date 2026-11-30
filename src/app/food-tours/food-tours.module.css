@@ -5,7 +5,7 @@
 }
 
 .hero {
-  padding: clamp(6.4rem, 9vw, 8.2rem) 1.25rem clamp(2.8rem, 5vw, 4.5rem);
+  padding: var(--site-hero-top) 1.25rem clamp(2.8rem, 5vw, 4.5rem);
   background: linear-gradient(145deg, #24120b 10%, rgba(47, 23, 12, 0.76), #26130c), url('/darkbronzo.png') center / cover;
 }
 
@@ -283,7 +283,6 @@
 }
 
 @media (max-width: 760px) {
-  .hero { padding-top: 5.4rem; }
   .heroInner, .experience { grid-template-columns: 1fr; }
   .heroInner { min-height: 0; }
   .heroImage { aspect-ratio: 16 / 10; }
