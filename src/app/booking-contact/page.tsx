@@ -184,7 +184,7 @@ function buildContactPageSchema() {
 }
 
 export function generateMetadata(): Metadata {
-  const title = "Booking & Contact | Plan Your Private Rome Tour | Rome Guide Services";
+  const title = "Booking & Contact | Plan Your Private Tour | Rome Guide Services";
   const description =
     "Start planning your private Rome tour with our family-run team of licensed guides. Share your dates, interests, and travel style for a personal reply.";
 
@@ -263,7 +263,7 @@ export default function BookingContactPage() {
             <article className={styles.contactHeroPanel}>
               <p className={styles.contactHeroEyebrow}>BOOKING & CONTACT</p>
               <h1 id="booking-contact-main-title" className={styles.contactHeroTitle}>
-                Plan Your Private Rome Tour
+                Plan Your Private Tour
               </h1>
               <p className={styles.contactHeroLandmarks}>Rome | Day Trips | Italy Private Tours</p>
               <p className={styles.contactHeroLead}>
