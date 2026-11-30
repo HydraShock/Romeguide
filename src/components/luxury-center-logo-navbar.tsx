@@ -397,6 +397,11 @@ export default function LuxuryCenterLogoNavbar() {
   const pathname = usePathname() ?? "/";
   const isHome = pathname === "/";
   const isFoodTours = isActivePath(pathname, FOOD_TOURS_PATH);
+  const hasDarkHero =
+    isFoodTours ||
+    ["/tours", "/tours-in-italy", "/who-we-are", "/booking-contact"].some(
+      (href) => pathname === href || pathname.startsWith(`${href}/`),
+    );
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [activePanel, setActivePanel] = useState<OpenPanel | null>(null);
@@ -500,7 +505,7 @@ export default function LuxuryCenterLogoNavbar() {
     <>
       <header
         ref={wrapperRef}
-        className={`${styles.headerRoot} ${isScrolled ? styles.headerRootScrolled : ""}`}
+        className={`${styles.headerRoot} ${isScrolled ? styles.headerRootScrolled : ""} ${hasDarkHero ? styles.headerOnDark : ""}`}
         onMouseEnter={clearCloseTimer}
         onMouseLeave={schedulePanelClose}
       >
