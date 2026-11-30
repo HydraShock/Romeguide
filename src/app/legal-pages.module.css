@@ -154,10 +154,6 @@
 }
 
 @media (max-width: 760px) {
-  .page {
-    padding-top: 6.5rem;
-  }
-
   .panel {
     border-radius: 1.1rem;
     padding: 1.1rem;
