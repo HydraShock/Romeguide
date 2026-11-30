@@ -106,14 +106,6 @@
   outline-offset: 3px;
 }
 
-.heroDivider {
-  height: clamp(4rem, 6.4vw, 6.3rem);
-  background-image: url("/darkdark.png");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: 50% 52%;
-}
-
 .toursShowcase {
   --dark-ghost-opacity: 0.47;
   position: relative;
@@ -964,10 +956,6 @@
 }
 
 @media (max-width: 980px) {
-  .heroDivider {
-    display: none;
-  }
-
   .contentLayer {
     position: relative;
     display: flex;
@@ -997,10 +985,6 @@
 }
 
 @media (max-width: 720px) {
-  .heroDivider {
-    display: none;
-  }
-
   .desktopHeroBackground {
     display: none;
   }

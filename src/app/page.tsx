@@ -267,8 +267,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.heroDivider} aria-hidden />
-
         <BookingTriageCalendarConcept />
 
         <section className={styles.toursShowcase} aria-labelledby="requested-tours-heading">
