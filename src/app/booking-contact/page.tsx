@@ -10,13 +10,13 @@ const CONTACT_EMAIL = "romeguideservices@gmail.com";
 const CONTACT_HERO_IMAGE = "/image%20(21).png";
 
 const heroQuickFacts = ["Reply in 24h", "Private only", "Licensed guides", "Custom plans"];
-const heroQuickPills = ["Families", "Couples", "First-time Rome", "Custom itineraries"];
+const heroQuickPills = ["Families", "Couples", "First time in Italy", "Multi-city trips"];
 
 const bookingSteps = [
   {
     title: "Share Your Dates, Interests, and Travel Style",
     description:
-      "Tell us what you want to discover, when you will travel, and the pace you prefer.",
+      "Tell us which places in Italy you want to visit, when you’ll travel, and the pace you prefer.",
   },
   {
     title: "We Suggest the Right Private Route",
@@ -36,6 +36,20 @@ const bookingSteps = [
 ];
 
 const categoryCards = [
+  {
+    title: "Private Tours Across Italy",
+    description:
+      "Explore one region in depth or combine several destinations in a custom itinerary.",
+    links: [
+      { href: "/tours-in-italy/private-florence-tuscany-tour", label: "Florence & Tuscany Tour" },
+      { href: "/tours-in-italy/private-venice-tour", label: "Venice Tour" },
+      { href: "/tours-in-italy/private-milan-tour", label: "Milan Tour" },
+      { href: "/tours-in-italy/private-naples-amalfi-coast-tour", label: "Naples & Amalfi Coast Tour" },
+      { href: "/tours-in-italy/private-orvieto-umbria-tour", label: "Orvieto & Umbria Tour" },
+      { href: "/tours-in-italy/private-sicily-tours", label: "Sicily Tours" },
+      { href: "/food-tours", label: "Food Tours Across Italy" },
+    ],
+  },
   {
     title: "Private Tours in Rome",
     description:
@@ -61,19 +75,6 @@ const categoryCards = [
       { href: "/tours/day-trips-from-rome/roman-hill-towns", label: "Roman Hill Towns Day Trip" },
       { href: "/tours/day-trips-from-rome/cerveteri-etruscans", label: "Cerveteri & Etruscans Day Trip" },
       { href: "/tours/day-trips-from-rome/pompeii-amalfi-naples", label: "Pompeii & Amalfi Day Trip" },
-    ],
-  },
-  {
-    title: "Tours in Italy",
-    description:
-      "For multi-city journeys, we support private planning across selected Italy destinations.",
-    links: [
-      { href: "/tours-in-italy/private-florence-tuscany-tour", label: "Florence & Tuscany Tour" },
-      { href: "/tours-in-italy/private-venice-tour", label: "Venice Tour" },
-      { href: "/tours-in-italy/private-milan-tour", label: "Milan Tour" },
-      { href: "/tours-in-italy/private-naples-amalfi-coast-tour", label: "Naples & Amalfi Coast Tour" },
-      { href: "/tours-in-italy/private-orvieto-umbria-tour", label: "Orvieto & Umbria Tour" },
-      { href: "/tours-in-italy/private-sicily-tours", label: "Sicily Tours" },
     ],
   },
 ];
@@ -110,9 +111,9 @@ const faqItems = [
       "Yes. We regularly tailor pacing for families, older travelers, and guests who prefer a calmer rhythm.",
   },
   {
-    question: "Can you help plan day trips or tours beyond Rome?",
+    question: "Can you plan a trip that combines several destinations in Italy?",
     answer:
-      "Yes. Alongside Rome touring, we can support private day trips from Rome and selected Italy destination planning.",
+      "Yes. Tell us where you’ll arrive and depart and which places you’d like to visit. We can suggest an order for your stops and help you plan guided visits, day trips, and private transfers along the way.",
   },
 ];
 
@@ -172,7 +173,7 @@ function buildContactPageSchema() {
     "@type": "ContactPage",
     name: "Booking & Contact | Rome Guide Services",
     description:
-      "Contact Rome Guide Services to plan private tours in Rome, day trips from Rome, and custom Italy itineraries.",
+      "Contact Rome Guide Services to plan private guided tours, day trips, and custom multi-city itineraries across Italy.",
     url: `${baseUrl}${PAGE_PATH}`,
     mainEntity: {
       "@type": "TravelAgency",
@@ -186,7 +187,7 @@ function buildContactPageSchema() {
 export function generateMetadata(): Metadata {
   const title = "Booking & Contact | Plan Your Private Tour | Rome Guide Services";
   const description =
-    "Start planning your private Rome tour with our family-run team of licensed guides. Share your dates, interests, and travel style for a personal reply.";
+    "Plan private guided tours, day trips, and custom itineraries across Italy. Share your dates and destinations with our family-run team for a personal reply.";
 
   return {
     title,
@@ -200,9 +201,9 @@ export function generateMetadata(): Metadata {
     },
     keywords: [
       "contact Rome Guide Services",
-      "book private tours Rome",
-      "private Rome tour inquiry",
-      "Rome private guide contact",
+      "book private tours in Italy",
+      "private guided tours across Italy",
+      "multi-city Italy itineraries",
       "custom Italy itinerary planning",
     ],
     openGraph: {
@@ -215,7 +216,7 @@ export function generateMetadata(): Metadata {
       images: [
         {
           url: CONTACT_HERO_IMAGE,
-          alt: "Rome private tour planning with Rome Guide Services",
+          alt: "Rome skyline at golden hour",
         },
       ],
     },
@@ -249,7 +250,7 @@ export default function BookingContactPage() {
         <section className={styles.contactHero} aria-labelledby="booking-contact-main-title">
           <Image
             src={CONTACT_HERO_IMAGE}
-            alt="Rome skyline at golden hour for private tour planning"
+            alt="Rome skyline at golden hour"
             fill
             priority
             sizes="100vw"
@@ -265,14 +266,14 @@ export default function BookingContactPage() {
               <h1 id="booking-contact-main-title" className={styles.contactHeroTitle}>
                 Plan Your Private Tour
               </h1>
-              <p className={styles.contactHeroLandmarks}>Rome | Day Trips | Italy Private Tours</p>
+              <p className={styles.contactHeroLandmarks}>Private Tours Across Italy</p>
               <p className={styles.contactHeroLead}>
-                Tell us your dates, interests, and travel style. We shape a private route with
-                licensed guides and relaxed pace.
+                Tell us where in Italy you’d like to go, when you’re traveling, and what you
+                enjoy. We’ll plan private visits with licensed local guides at your pace.
               </p>
               <p className={styles.contactHeroSublead}>
-                Personalized planning for private tours in Rome, the Vatican, day trips, and
-                selected Italy routes.
+                Spend a day exploring Florence, Venice, or Rome, or build a longer itinerary
+                through Tuscany, the Amalfi Coast, and Sicily.
               </p>
 
               <div className={styles.contactHeroActions}>
@@ -321,8 +322,8 @@ export default function BookingContactPage() {
             <p className={styles.sectionEyebrow}>BOOKING FORM</p>
             <h2 id="main-form-title">Start Your Private Tour Inquiry</h2>
             <p className={styles.sectionLead}>
-              Share your travel details and priorities below. The clearer your request, the better we
-              can tailor your private plan for Rome, day trips, and selected Italy routes.
+              Share your travel dates, the cities or regions you’d like to visit, and the
+              experiences you want to include. One inquiry can cover your whole Italy itinerary.
             </p>
             <p className={styles.formSupportLine}>
               Direct support: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

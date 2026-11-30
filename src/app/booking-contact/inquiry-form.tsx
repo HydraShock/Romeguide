@@ -21,14 +21,14 @@ const guestOptions = [
 ] as const;
 
 const interestOptions = [
-  "Ancient Rome history and archaeology",
-  "Vatican and artistic masterpieces",
+  "Multi-city itineraries across Italy",
+  "Food and wine experiences",
+  "History and archaeology",
+  "Art and architecture",
   "Christian heritage and sacred sites",
-  "Private walking route through Rome neighborhoods",
-  "Family-friendly private touring",
-  "Art and architecture focus",
-  "Day trips from Rome",
-  "Tours in Italy beyond Rome",
+  "Private city walks",
+  "Family-friendly tours",
+  "Day trips and countryside visits",
   "Not sure yet - I want recommendations",
 ] as const;
 
@@ -42,15 +42,16 @@ const languageOptions = [
 ] as const;
 
 const categoryOptions = [
-  "Ancient Rome Tour",
-  "Vatican Tour",
-  "Christian Rome Tour",
+  "Tours in Italy",
+  "Custom Private Tour",
+  "Food Tours",
   "Walking Tours",
   "Family-Friendly Tours",
   "Art & Architecture",
+  "Ancient Rome Tour",
+  "Vatican Tour",
+  "Christian Rome Tour",
   "Day Trips from Rome",
-  "Tours in Italy",
-  "Custom Private Tour",
 ] as const;
 
 type FormValues = {
