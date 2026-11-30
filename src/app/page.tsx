@@ -269,7 +269,7 @@ export default function Home() {
                     Explore Private Tours in Rome
                   </a>
                   <a className={styles.exploreCta} href="#day-trips">
-                    Day Trips
+                    EXPLORE PRIVATE TRIPS FROM ROME
                   </a>
                 </div>
               </div>
