@@ -522,7 +522,11 @@ export default function LuxuryCenterLogoNavbar() {
                 onFocus={() => openPanel(item.panelKey)}
                 onClick={closeMenus}
               >
-                {item.label}
+                {item.panelKey === "romeTours" ? (
+                  <span className="whitespace-nowrap">
+                    PRIVATE<br />TOURS IN ROME
+                  </span>
+                ) : item.label}
               </Link>
             ))}
           </nav>
