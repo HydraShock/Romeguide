@@ -359,7 +359,7 @@ const panelPreviewItems: Record<PanelKey, PanelPreviewItem[]> = {
 
 const leftLinks: NavLinkItem[] = [
   { label: "EXCLUSIVE ROME TOURS", href: "/tours", panelKey: "romeTours" },
-  { label: "DAY TRIPS", href: "/tours/day-trips-from-rome", panelKey: "dayTrips" },
+  { label: "DAY TRIPS FROM ROME", href: "/tours/day-trips-from-rome", panelKey: "dayTrips" },
   { label: "TOURS IN ITALY", href: "/tours-in-italy", panelKey: "italyTours" },
 ];
 
