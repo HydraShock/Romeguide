@@ -302,6 +302,22 @@
   z-index: 1;
 }
 
+.calendarShellFirstStep {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 1rem);
+}
+
+.calendarShellFirstStep > :not(.arrivalCalendarDays) {
+  flex-shrink: 0;
+}
+
+.arrivalCalendarDays {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.2rem;
+}
+
 .calendarTopBar {
   margin-top: 1rem;
   display: grid;
@@ -1403,6 +1419,10 @@
     flex-direction: column;
   }
 
+  .calendarShellFirstStep .actionRow {
+    flex-direction: row;
+  }
+
   .dateFlexRow,
   .optionGrid,
   .interestOptionGrid,
@@ -1416,5 +1436,36 @@
   .flowFinalCta {
     width: 100%;
     justify-content: center;
+  }
+}
+
+@media (max-height: 740px) {
+  .calendarShellFirstStep {
+    padding-block: 0.75rem;
+  }
+
+  .calendarShellFirstStep .calendarTopBar,
+  .calendarShellFirstStep .stepIntroMessage,
+  .calendarShellFirstStep .calendarFooter {
+    margin-top: 0.5rem;
+  }
+
+  .calendarShellFirstStep .calendarFooter {
+    padding-top: 0.5rem;
+  }
+
+  .arrivalCalendarDays .dayCell {
+    min-height: 2.34rem;
+  }
+}
+
+@media (max-height: 500px) {
+  .calendarShellFirstStep .stepIntroMessage {
+    display: none;
+  }
+
+  .calendarShellFirstStep .calendarFooter {
+    grid-template-columns: 1fr auto;
+    align-items: center;
   }
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import BookingCalendarLink from "../components/booking-calendar-link";
 import WobbleCardDemo from "../components/wobble-card-demo";
 import LuxuryEditorialToursSection from "../components/luxury-editorial-tours-section";
 import DayTripsSection from "../components/day-trips-section";
@@ -261,9 +261,7 @@ export default function Home() {
                 pace. Discover the beauty of Italy alongside our expert local guides.
               </p>
               <div className={styles.ctaRow}>
-                <Link href="/#booking-calendar" className={styles.bookingCta}>
-                  Plan Your Trip in Italy
-                </Link>
+                <BookingCalendarLink className={styles.bookingCta} />
               </div>
             </div>
           </div>

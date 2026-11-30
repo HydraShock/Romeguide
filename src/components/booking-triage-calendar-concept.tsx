@@ -733,12 +733,18 @@ export default function BookingTriageCalendarConcept() {
 
   return (
     <section
-      id="booking-calendar"
       className={styles.bookingTriageSection}
       aria-labelledby={activeStep === 1 ? "booking-triage-title" : "booking-triage-step"}
     >
       <div className={styles.bookingTriageInner}>
-        <div ref={calendarRef} className={styles.calendarShell} role="group" aria-label="Private tour planner">
+        <div
+          id="booking-calendar"
+          ref={calendarRef}
+          className={`${styles.calendarShell} ${activeStep === 1 ? styles.calendarShellFirstStep : ""}`}
+          role="group"
+          aria-label="Private tour planner"
+          tabIndex={-1}
+        >
           {activeStep === 1 ? (
             <header className={styles.bookingHeader}>
               <h2 id="booking-triage-title" className={styles.bookingHeaderTitle}>
@@ -796,20 +802,22 @@ export default function BookingTriageCalendarConcept() {
                 </p>
               </div>
 
-              <CalendarDays
-                cells={calendarCells}
-                selectedIso={selectedDateIso}
-                onSelect={(cell) => {
-                  if (!cell.inCurrentMonth) {
-                    setMonthOffset(cell.date < visibleMonthStart ? monthOffset - 1 : monthOffset + 1);
-                  }
-                  if (cell.iso !== selectedDateIso) {
-                    setDepartureMonthOffset(0);
-                    if (departureDateIso < cell.iso) setDepartureDateIso("");
-                  }
-                  setSelectedDateIso(cell.iso);
-                }}
-              />
+              <div className={styles.arrivalCalendarDays}>
+                <CalendarDays
+                  cells={calendarCells}
+                  selectedIso={selectedDateIso}
+                  onSelect={(cell) => {
+                    if (!cell.inCurrentMonth) {
+                      setMonthOffset(cell.date < visibleMonthStart ? monthOffset - 1 : monthOffset + 1);
+                    }
+                    if (cell.iso !== selectedDateIso) {
+                      setDepartureMonthOffset(0);
+                      if (departureDateIso < cell.iso) setDepartureDateIso("");
+                    }
+                    setSelectedDateIso(cell.iso);
+                  }}
+                />
+              </div>
             </>
           ) : null}
 
