@@ -104,7 +104,7 @@ function TripCard({
 
 export default function DayTripsSection() {
   return (
-    <section className={styles.section} aria-labelledby="day-trips-heading">
+    <section id="day-trips" className={styles.section} aria-labelledby="day-trips-heading">
       <div className={styles.inner}>
         <header className={styles.headerBlock}>
           <h2 id="day-trips-heading" className={styles.heading}>

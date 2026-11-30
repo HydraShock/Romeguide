@@ -268,8 +268,8 @@ export default function Home() {
                   <a className={styles.exploreCta} href="#private-tours-in-rome">
                     Explore Private Tours in Rome
                   </a>
-                  <a className={styles.exploreCta} href="#private-tours-in-italy">
-                    Explore Private Tours in Italy
+                  <a className={styles.exploreCta} href="#day-trips">
+                    Day Trips
                   </a>
                 </div>
               </div>
