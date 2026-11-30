@@ -266,7 +266,7 @@ export default function Home() {
                 <BookingCalendarLink className={styles.bookingCta} />
                 <div className={styles.exploreLinks}>
                   <a className={styles.exploreCta} href="#private-tours-in-rome">
-                    Explore Private Tours in Rome
+                    EXPLORE PRIVATE TOURS IN ROME
                   </a>
                   <a className={styles.exploreCta} href="#day-trips">
                     EXPLORE PRIVATE TRIPS FROM ROME
