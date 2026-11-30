@@ -77,9 +77,9 @@
 }
 
 .exploreLinks {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.55rem;
 }
 
@@ -88,14 +88,16 @@
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
-  padding: 0.45rem 0.85rem;
+  padding: 0.45rem clamp(0.45rem, 1vw, 0.85rem);
   border: 1px solid #a97243;
   border-radius: 999px;
   background: #fff3e2;
   color: #563923;
   font-size: 0.85rem;
   font-weight: 750;
+  line-height: 1.25;
   text-align: center;
+  text-wrap: balance;
 }
 
 .exploreCta:hover {
